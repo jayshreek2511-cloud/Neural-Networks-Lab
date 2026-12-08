@@ -1,94 +1,50 @@
-# Neural Networks – Practical Implementations
+# Neural Networks Lab — Programs 1–10
 
-## About This Repository
+This repository contains ten progressive neural-network practicals, from a single artificial neuron to convolutional, recurrent, attention-based, and Transformer models. Each program is provided as a Jupyter notebook with explanatory Markdown, runnable code, plots, and saved outputs.
 
-This repository contains three practical assignments based on Artificial Neural Networks (ANNs) and Multi-Layer Perceptrons (MLPs).
+## Notebook index
 
-The programs progress from understanding a basic artificial neuron to implementing, training, and optimizing neural networks using Python and NumPy.
+| Program | Notebook | Main work |
+| --- | --- | --- |
+| 1 | [01-neuron.ipynb](./01-neuron.ipynb) | Artificial neuron; Sigmoid, Tanh, ReLU, Leaky ReLU, GELU, and SiLU with derivatives; gradient-flow visualizations. |
+| 2 | [02-mlp.ipynb](./02-mlp.ipynb) | Perceptron/XOR limitation; NumPy MLP and backpropagation; numerical gradient check; initialization comparison; Fashion-MNIST. |
+| 3 | [03-optimization.ipynb](./03-optimization.ipynb) | Batch, stochastic, and mini-batch descent; optimizers and learning-rate schedules; overfitting, dropout, L2, augmentation, early stopping, and residual MLP comparison. |
+| 4 | [04-cnn.ipynb](./04-cnn.ipynb) | Hugging Face Hub/dataset-card introduction; NumPy convolution and max-pooling; CIFAR-10 CNN. |
+| 5 | [05-residual-cnn.ipynb](./05-residual-cnn.ipynb) | Plain/residual CNNs; augmentation and batch normalization; frozen versus partially fine-tuned MobileNetV2; feature maps and Grad-CAM. |
+| 6 | [06-text-cnn.ipynb](./06-text-cnn.ipynb) | AG News mean-pooled embedding baseline versus multi-kernel 1D CNN; gated-convolution extension and ablation. |
+| 7 | [07-rnn.ipynb](./07-rnn.ipynb) | NumPy RNN and BPTT; numerical gradient check; hidden-state visualization; MFCC-based spoken-digit classification. |
+| 8 | [08-rnn-lstm-gru.ipynb](./08-rnn-lstm-gru.ipynb) | SimpleRNN/LSTM/GRU delayed-memory comparison; vanishing/exploding gradients and clipping; masked stacked/bidirectional IMDb sentiment classifier. |
+| 9 | [09-attention.ipynb](./09-attention.ipynb) | Fashion-MNIST row-patch sequences; recurrent baseline; learned and gated attention pooling with attention visualization. |
+| 10 | [10-transformer.ipynb](./10-transformer.ipynb) | Scaled dot-product/multi-head attention; positional encoding and padding masks; CIFAR-10 Transformer, CNN baseline, attention visualization, and learned 2D position/convolutional-stem extension. |
 
-Each section includes the assignment question, implementation details, and learning objectives.
+The separate AAT briefing is a course/assignment briefing rather than a numbered coding program, so it is not represented by an additional notebook.
 
----
+## Setup
 
-## 1. Basic Neuron and Activation Functions
+Use Python with a TensorFlow-supported version. The notebooks were executed with Python 3.12 and TensorFlow 2.22. Install the main dependencies with:
 
-Implement a basic artificial neuron using inputs, weights, and bias. Visualize different activation functions and their derivatives, and investigate how they influence gradient flow.
+```powershell
+python -m pip install tensorflow-cpu numpy pandas matplotlib scikit-learn scipy datasets huggingface_hub jupyter ipykernel
+```
 
-### Implementation
+Open a notebook in Jupyter or VS Code and run its cells from top to bottom. GPU hardware is optional; the experiments use small subsets and short training runs so they can be explored on CPU. Increase the subset sizes or epoch counts in a notebook to run longer experiments.
 
-- Implemented an artificial neuron using NumPy.
-- Visualized Sigmoid, Tanh, ReLU, Leaky ReLU, GELU, and SiLU.
-- Plotted the derivatives of these activation functions.
-- Studied their behaviour and gradient flow.
+## Data and execution notes
 
-**Notebook:** `01_Basic_Neuron_and_Activation_Functions.ipynb`
+- The notebooks contain executed cells and saved outputs; their metrics are results from the displayed subset experiments, not full-dataset benchmark claims.
+- An internet connection is needed the first time a notebook downloads data: CIFAR-10, Fashion-MNIST, IMDb, AG News from the Hugging Face Hub, or the Free Spoken Digit Dataset.
+- Program 5 also downloads pretrained ImageNet MobileNetV2 weights on first use.
+- Program 10 reports GPU memory only when a GPU and TensorFlow's memory API are available; on CPU it explicitly reports that GPU memory is not applicable.
+- Dataset licenses, provenance, and limitations should be checked before using the data beyond these educational experiments.
 
----
+## Technologies
 
-## 2. Multi-Layer Perceptron (MLP) with Backpropagation
+- Python, NumPy, SciPy, Pandas, and Matplotlib
+- TensorFlow/Keras for CNN, RNN, and Transformer experiments
+- Hugging Face `datasets` and Hub tooling for dataset/model-card concepts and AG News
+- scikit-learn for data splitting and evaluation metrics
+- Jupyter Notebook / VS Code
 
-Implement a single-layer perceptron and demonstrate its limitations using the XOR problem. Build an MLP from scratch using NumPy, implement forward propagation and backpropagation, verify gradients numerically, compare weight initialization methods, and train the network on a subset of Fashion-MNIST.
+## Learning outcomes
 
-### Implementation
-
-- Implemented a single-layer perceptron.
-- Demonstrated why a single-layer perceptron cannot solve XOR.
-- Built an MLP using NumPy to solve XOR.
-- Implemented forward propagation and backpropagation.
-- Verified gradients using numerical gradient checking.
-- Compared different weight initialization methods.
-- Applied the MLP to Fashion-MNIST classification.
-
-**Notebook:** `02_MLP_with_Backpropagation.ipynb`
-
----
-
-## 3. Optimization, Learning-Rate Scheduling, and Regularization
-
-Demonstrate Batch, Stochastic, and Mini-batch Gradient Descent. Compare momentum-based and adaptive optimizers with constant and scheduled learning rates using Fashion-MNIST. Investigate overfitting and evaluate dropout, L2 regularization, data augmentation, early stopping, and plain versus residual MLP architectures.
-
-### Implementation
-
-- Compared Batch, Stochastic, and Mini-batch Gradient Descent.
-- Implemented and compared SGD, Momentum, RMSProp, and Adam.
-- Compared constant, step, and exponential learning-rate schedules.
-- Investigated overfitting using training and validation curves.
-- Implemented Dropout and L2 regularization.
-- Applied data augmentation and early stopping.
-- Compared Plain MLP and Residual MLP architectures.
-
-**Notebook:** `03_Optimization_Learning_Rate_Scheduling_and_Regularization.ipynb`
-
----
-
-## Technologies Used
-
-- **Python** – Programming language
-- **NumPy** – Neural network implementation and mathematical operations
-- **Pandas** – Data handling and result comparison
-- **Matplotlib** – Graphs and visualizations
-- **TensorFlow/Keras** – Fashion-MNIST dataset
-- **Kaggle Notebooks / Jupyter Notebook** – Development environment
-
----
-
-## Learning Outcomes
-
-Through these three assignments, students gain practical experience with:
-
-- Artificial neurons and activation functions.
-- Perceptrons and Multi-Layer Perceptrons.
-- Forward propagation and backpropagation.
-- Gradient calculation and weight initialization.
-- Optimization algorithms and learning-rate scheduling.
-- Overfitting and regularization techniques.
-- Neural network training and image classification.
-- Residual connections and model comparison.
-
----
-
-## Conclusion
-
-These assignments provide a step-by-step understanding of neural networks, starting from the fundamentals of an artificial neuron and progressing towards training and optimizing MLP architectures.
-
-The focus is on implementing concepts from scratch, experimenting with different techniques, visualizing results, and understanding how neural networks learn and improve their performance.
+Across the ten programs, students implement and compare neural-network building blocks, optimization and regularization methods, convolution and pooling, recurrent networks and BPTT, attention pooling, and Transformer encoders. Experiments emphasize gradient verification, controlled comparisons, evaluation metrics, visualization, and reproducible subset training.
